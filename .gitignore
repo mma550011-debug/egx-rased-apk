@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Generated Capacitor Android project (the workflow generates it on CI)
+android/
+ios/
+
+# Local build output
+build/
+.gradle/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local environment / secrets
+.env
+.env.*
+*.log

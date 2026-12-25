@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060913">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="راصد البورصة — تحليل أسهم البورصة المصرية، ماسح فرص، خطة تداول، حاسبة حجم صفقة ومحفظة شخصية.">
+  <title>راصد البورصة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="6" y="17" width="4" height="9" rx="1.4" fill="currentColor" opacity="0.55"></rect>
+            <rect x="14" y="12" width="4" height="14" rx="1.4" fill="currentColor" opacity="0.8"></rect>
+            <rect x="22" y="6" width="4" height="20" rx="1.4" fill="currentColor"></rect>
+            <path d="M5 12l6-4 5 3 9-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>راصد البورصة</h1>
+          <p>تحليل أسهم البورصة المصرية</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="headerMode" class="mode-chip demo">تجريبي</span>
+        <button type="button" class="icon-btn" id="refreshBtn" aria-label="تحديث البيانات" title="تحديث البيانات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 11a8 8 0 0 0-14.6-3.9L4 9"></path>
+            <path d="M4 4v5h5"></path>
+            <path d="M4 13a8 8 0 0 0 14.6 3.9L20 15"></path>
+            <path d="M20 20v-5h-5"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="headerSettingsBtn" aria-label="الإعدادات" title="الإعدادات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.2"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="sourceBanner" class="source-banner-wrap" aria-live="polite"></div>
+
+    <main id="mainContent">
+      <!-- ================= الماسح ================= -->
+      <section class="view" id="view-scanner" data-view="scanner">
+        <section id="sessionCard" class="session-card" aria-label="حالة جلسة البورصة المصرية"></section>
+
+        <section class="market-section" aria-labelledby="indicesTitle">
+          <div class="section-heading">
+            <h2 id="indicesTitle">ملخص المؤشرات</h2>
+            <span id="indicesSourceTag" class="mini-tag"></span>
+          </div>
+          <div id="indicesStrip" class="indices-grid"></div>
+        </section>
+
+        <section class="scanner-controls card" aria-label="أدوات البحث والتصفية">
+          <div class="search-row">
+            <div class="search-field">
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.6-3.6"></path>
+                </svg>
+              </span>
+              <input id="searchInput" type="search" placeholder="ابحث بالكود أو الاسم العربي..." aria-label="بحث في الأسهم" autocomplete="off" enterkeyhint="search">
+            </div>
+            <select id="sortSelect" class="sort-select" aria-label="ترتيب النتائج">
+              <option value="priority">الأولوية</option>
+              <option value="change_desc">الأكثر ارتفاعاً</option>
+              <option value="change_asc">الأكثر انخفاضاً</option>
+              <option value="name">الاسم</option>
+            </select>
+          </div>
+          <div id="filterChips" class="filter-chips" role="group" aria-label="تصفية الأسهم حسب القرار"></div>
+        </section>
+
+        <div id="scannerMeta" class="list-meta" aria-live="polite"></div>
+        <div id="stockList" class="stock-list"></div>
+      </section>
+
+      <!-- ================= المتابعة ================= -->
+      <section class="view hidden" id="view-watchlist" data-view="watchlist" aria-labelledby="watchlistTitle">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">متابعتك اليومية</p>
+            <h2 id="watchlistTitle">قائمة المتابعة</h2>
+          </div>
+          <span id="watchlistCount" class="count-pill">0</span>
+        </div>
+        <div id="watchlistContent"></div>
+      </section>
+
+      <!-- ================= المحفظة ================= -->
+      <section class="view hidden" id="view-portfolio" data-view="portfolio" aria-labelledby="portfolioTitle">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">مراكزك الاستثمارية</p>
+            <h2 id="portfolioTitle">المحفظة الشخصية</h2>
+          </div>
+          <span id="portfolioDemoTag" class="mini-tag hidden">تجريبي</span>
+        </div>
+
+        <div id="portfolioSummary" class="portfolio-summary"></div>
+        <div id="holdingsList" class="holdings-list"></div>
+
+        <section class="card form-card" aria-labelledby="holdingFormTitle">
+          <div class="card-head">
+            <h3 id="holdingFormTitle">إضافة مركز</h3>
+            <span id="holdingFormMode" class="mini-tag">جديد</span>
+          </div>
+          <form id="holdingForm" novalidate>
+            <input type="hidden" id="holdingId">
+            <div class="form-grid two">
+              <label class="field">
+                <span>رمز السهم</span>
+                <input id="holdingSymbol" class="text-input ltr" type="text" list="symbolOptions" placeholder="COMI" maxlength="12" autocomplete="off" spellcheck="false" dir="ltr" required>
+              </label>
+              <label class="field">
+                <span>الكمية</span>
+                <input id="holdingQty" class="text-input" type="number" min="1" step="1" inputmode="numeric" placeholder="100" required>
+              </label>
+              <label class="field">
+                <span>متوسط سعر الشراء (ج.م)</span>
+                <input id="holdingAvg" class="text-input" type="number" min="0.0001" step="any" inputmode="decimal" placeholder="85.00" required>
+              </label>
+              <label class="field">
+                <span>ملاحظة (اختياري)</span>
+                <input id="holdingNote" class="text-input" type="text" maxlength="120" placeholder="مثال: هدف متوسط المدى" autocomplete="off">
+              </label>
+            </div>
+            <p id="holdingFormError" class="form-error" role="alert"></p>
+            <div class="btn-row">
+              <button class="btn primary" type="submit" id="holdingSubmitBtn">إضافة للمحفظة</button>
+              <button class="btn ghost hidden" type="button" id="holdingCancelBtn">إلغاء التعديل</button>
+            </div>
+          </form>
+          <datalist id="symbolOptions"></datalist>
+        </section>
+      </section>
+
+      <!-- ================= الإعدادات ================= -->
+      <section class="view hidden" id="view-settings" data-view="settings" aria-labelledby="settingsTitle">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">المصدر والبيانات والنسخ الاحتياطي</p>
+            <h2 id="settingsTitle">الإعدادات</h2>
+          </div>
+        </div>
+
+        <section class="card settings-card" aria-labelledby="dataSourceTitle">
+          <div class="card-head">
+            <h3 id="dataSourceTitle">مصدر البيانات</h3>
+            <span id="settingsModeBadge" class="mini-tag">تجريبي</span>
+          </div>
+          <div id="settingsStatus" class="settings-status"></div>
+
+          <form id="settingsForm" novalidate>
+            <label class="field-label" for="apiUrlInput">رابط API لجلب البيانات الحية</label>
+            <input id="apiUrlInput" class="text-input ltr" type="url" inputmode="url" placeholder="https://api.example.com/egx/snapshot" autocomplete="off" spellcheck="false" dir="ltr">
+
+            <label class="field-label" for="apiKeyInput">مفتاح API (اختياري)</label>
+            <input id="apiKeyInput" class="text-input ltr" type="password" placeholder="X-API-Key" autocomplete="off" spellcheck="false" dir="ltr">
+            <p class="hint">لا يوجد أي مفتاح مضمّن داخل التطبيق. المفتاح الاختياري يُحفظ محلياً على جهازك فقط، ولا يُصدَّر في النسخ الاحتياطية.</p>
+
+            <p id="settingsError" class="form-error" role="alert"></p>
+            <div class="btn-row">
+              <button type="submit" class="btn primary" id="saveApiBtn">حفظ وتفعيل البيانات الحية</button>
+              <button type="button" class="btn subtle" id="demoModeBtn">العودة للوضع التجريبي</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card contract-card">
+          <details>
+            <summary>عقد API المتوقع (اضغط للتفاصيل)</summary>
+            <div class="details-body">
+              <p>يجب أن يعيد الرابط استجابة JSON عبر طلب <code>GET</code>. الحقول التالية هي الصيغة الأساسية، مع قبول بعض الأسماء البديلة الشائعة:</p>
+              <ul class="contract-list">
+                <li><code>stocks</code> (إلزامي): مصفوفة الأسهم. لكل سهم <code>symbol</code> و<code>name</code> و<code>price</code> و<code>trend</code> (أو <code>sma20/sma50</code>) و<code>rsi</code> و<code>support</code> و<code>resistance</code> و<code>atr</code> و<code>prevClose</code> و<code>volume</code>.</li>
+                <li><code>indices</code> (اختياري): مصفوفة تتضمن <code>EGX30</code> و<code>EGX70</code> بالقيم <code>value</code> و<code>change</code> و<code>changePercent</code>.</li>
+                <li><code>source</code> و<code>asOf</code> (اختياريان): اسم المصدر ووقت البيانات بصيغة ISO.</li>
+              </ul>
+              <pre id="apiSample" class="code-block" dir="ltr"></pre>
+              <p class="hint">يجب أن يسمح المصدر بطلبات CORS من أصل التطبيق، ويُفضَّل HTTPS. إن استخدمت مفتاحاً اختيارياً فسيُرسل في الترويسة <code dir="ltr">X-API-Key</code>؛ لذلك يجب أن يسمح المصدر بهذه الترويسة في طلبات preflight. القيم في المثال توضيحية فقط وليست بيانات حية.</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="card backup-card" aria-labelledby="backupTitle">
+          <div class="card-head">
+            <h3 id="backupTitle">النسخ الاحتياطي</h3>
+          </div>
+          <p>صدّر قائمة المتابعة والمحفظة كملف JSON أو CSV، أو استعدهما من ملف أو نص. لا تُضمَّن إعدادات API أو المفتاح في النسخة.</p>
+          <div class="backup-actions">
+            <button class="btn subtle" id="exportJsonBtn" type="button">تنزيل JSON</button>
+            <button class="btn subtle" id="exportCsvBtn" type="button">تنزيل CSV</button>
+            <button class="btn subtle" id="copyJsonBtn" type="button">نسخ JSON</button>
+            <button class="btn subtle" id="importFileBtn" type="button">استيراد ملف</button>
+          </div>
+          <input id="backupFileInput" type="file" accept=".json,.csv,application/json,text/csv,text/plain" hidden>
+          <p class="hint">الاستيراد يستبدل قائمة المتابعة والمحفظة الحاليتين بعد تأكيدك. إذا لم يبدأ التنزيل داخل التطبيق فاستخدم «نسخ JSON».</p>
+          <details class="restore-details">
+            <summary>الاستعادة من نص JSON</summary>
+            <textarea id="restoreTextarea" class="text-input code-input" rows="5" placeholder='{"watchlist": ["COMI"], "portfolio": []}' spellcheck="false" dir="ltr"></textarea>
+            <button id="restoreTextBtn" type="button" class="btn subtle">استعادة من النص</button>
+          </details>
+          <p id="backupStatus" class="form-status" aria-live="polite"></p>
+        </section>
+
+        <section class="card method-card">
+          <h3>منهجية القرار المختصرة</h3>
+          <ul class="method-list">
+            <li><strong>🟢 اشترِ الآن:</strong> اتجاه صاعد، مع زخم غير متشبع وليس السعر ملاصقاً للمقاومة أو مرتفعاً بشدة في الجلسة.</li>
+            <li><strong>🟡 انتظر التراجع:</strong> الاتجاه صاعد، لكن RSI مرتفع (70 فأكثر) أو السعر عند مقاومة أو ارتفع بقوة اليوم؛ لا تطارد السعر وانتظر منطقة أفضل.</li>
+            <li><strong>🔴 لا تشترِ / بيع:</strong> الاتجاه هابط وفق بيانات الاتجاه أو المتوسطات.</li>
+            <li><strong>⚪ راقب فقط:</strong> الاتجاه عرضي، أو البيانات غير مكتملة (مثل غياب الاتجاه والمتوسطات).</li>
+          </ul>
+          <p class="hint">جلسة البورصة المصرية: الأحد–الخميس، 10:00 ص–2:30 م بتوقيت القاهرة. التطبيق لا يعرف جدول العطلات الرسمية، لذلك قد يظهر «مفتوحة» في عطلة رسمية. القرارات تعليمية وليست توصية استثمارية.</p>
+        </section>
+
+        <p class="disclaimer">إخلاء مسؤولية: التطبيق أداة تحليل ومعلومات تعليمية ولا يقدم توصيات استثمارية أو يضمن أرباحاً. الأسعار والبيانات الحية تأتي من مصدرك المختار وقد تكون متأخرة. راجع المصدر الرسمي قبل أي قرار تداول.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button type="button" class="nav-item active" data-tab="scanner" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19V5"></path>
+          <path d="M4 19h16"></path>
+          <path d="M8 16v-4"></path>
+          <path d="M12 16V8"></path>
+          <path d="M16 16v-6"></path>
+          <path d="M20 16V6"></path>
+        </svg>
+        <span>الماسح</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="watchlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path>
+        </svg>
+        <span>المتابعة</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="portfolio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8.5h16v11H4z"></path>
+          <path d="M8 8.5V6.8A1.8 1.8 0 0 1 9.8 5h4.4A1.8 1.8 0 0 1 16 6.8v1.7"></path>
+          <path d="M4 13h16"></path>
+          <path d="M10.5 13v2h3v-2"></path>
+        </svg>
+        <span>المحفظة</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"></path>
+        </svg>
+        <span>الإعدادات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= نافذة تفاصيل السهم ================= -->
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close-detail></div>
+    <div class="modal-panel" id="detailPanel" tabindex="-1">
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

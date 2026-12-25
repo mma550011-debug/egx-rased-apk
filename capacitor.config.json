@@ -1,0 +1,11 @@
+{
+  "appId": "com.egx.rasedapp",
+  "appName": "راصد البورصة",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#060913"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "rased-egx-apk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "راصد البورصة — تطبيق أندرويد هجين لتحليل أسهم البورصة المصرية (Capacitor + HTML5/JS)",
+  "scripts": {
+    "check": "node --check www/app.js",
+    "add:android": "cap add android",
+    "sync:android": "cap sync android",
+    "build:apk": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.4",
+    "@capacitor/core": "6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
